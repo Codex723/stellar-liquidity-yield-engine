@@ -1,12 +1,4 @@
-import { 
-  YieldCalculator,
-  RebalancerClient,
-  VaultClient,
-  TESTNET_CONFIG,
-  NetworkConfig,
-  PoolInfo,
-  PriceData
-} from '../sdk/src';
+import { YieldCalculator } from '../sdk/src';
 
 /**
  * Example: Calculate impermanent loss for volatile asset pairs
@@ -136,7 +128,7 @@ async function performRiskAnalysis() {
     console.log('\n💡 Risk Optimization Recommendations:');
     generateOptimizationRecommendations(riskMetrics);
 
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('❌ Risk analysis failed:', error);
   }
 }
@@ -536,7 +528,7 @@ export class RiskAnalyzer {
 if (require.main === module) {
   performRiskAnalysis()
     .then(() => process.exit(0))
-    .catch((error) => {
+    .catch((error: unknown) => {
       console.error('Risk analysis failed:', error);
       process.exit(1);
     });

@@ -5,6 +5,7 @@ mod yield_vault;
 mod rebalance_engine;
 mod reward_distributor;
 mod strategy_registry;
+mod swap_router;
 
 pub use yield_vault::*;
 pub use rebalance_engine::*;
